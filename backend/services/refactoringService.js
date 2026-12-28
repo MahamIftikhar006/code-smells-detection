@@ -1,45 +1,103 @@
 
 const { spawn } = require("child_process");
 const path = require("path");
+const os = require("os");
+const fs = require("fs");
 
-const enginePath = path.resolve(__dirname, "../../refactoring-engine");
-
-const mavenRepo = path.join(
-    process.env.USERPROFILE,
-    ".m2",
-    "repository"
+// Java refactoring engine directory
+const enginePath = path.resolve(
+    __dirname,
+    "../../refactoring-engine"
 );
 
-const classPath = [
+// Find the Maven repository.
+// Windows uses USERPROFILE; Linux/Vercel uses HOME.
+const homeDirectory =
+    process.env.USERPROFILE ||
+    process.env.HOME ||
+    os.homedir();
+
+const mavenRepo =
+    process.env.MAVEN_REPO ||
+    path.join(homeDirectory, ".m2", "repository");
+
+// Required Java class and dependency paths
+const requiredPaths = [
     path.join(enginePath, "target", "classes"),
     path.join(
         mavenRepo,
-        "com", "google", "code", "gson",
-        "gson", "2.11.0", "gson-2.11.0.jar"
+        "com",
+        "google",
+        "code",
+        "gson",
+        "gson",
+        "2.11.0",
+        "gson-2.11.0.jar"
     ),
     path.join(
         mavenRepo,
-        "com", "github", "javaparser",
-        "javaparser-core", "3.27.1",
+        "com",
+        "github",
+        "javaparser",
+        "javaparser-core",
+        "3.27.1",
         "javaparser-core-3.27.1.jar"
     )
-].join(path.delimiter);
+];
 
-// Common function to communicate with Java.
+// Build Java classpath
+const classPath = requiredPaths.join(path.delimiter);
+
+// Check whether Java engine files exist
+function validateEngineFiles() {
+    const missingPaths = requiredPaths.filter(
+        function (filePath) {
+            return !fs.existsSync(filePath);
+        }
+    );
+
+    if (missingPaths.length > 0) {
+        throw new Error(
+            "Java engine files are missing:\n" +
+            missingPaths.join("\n")
+        );
+    }
+}
+
+// Common function to communicate with Java
 function runJava(input) {
 
     return new Promise(function (resolve, reject) {
 
-        let javaProcess = spawn("java", [
-            "-cp",
-            classPath,
-            "com.codelens.refactoring.BackendRefactoringRunner"
-        ], {
-            cwd: enginePath
-        });
+        try {
+            validateEngineFiles();
+        } catch (error) {
+            reject(error);
+            return;
+        }
+
+        const javaProcess = spawn(
+            "java",
+            [
+                "-cp",
+                classPath,
+                "com.codelens.refactoring.BackendRefactoringRunner"
+            ],
+            {
+                cwd: enginePath
+            }
+        );
 
         let output = "";
         let errorOutput = "";
+        let settled = false;
+
+        function fail(error) {
+            if (settled) return;
+
+            settled = true;
+            reject(error);
+        }
 
         javaProcess.stdout.setEncoding("utf8");
         javaProcess.stderr.setEncoding("utf8");
@@ -53,29 +111,47 @@ function runJava(input) {
         });
 
         javaProcess.on("error", function (error) {
-            reject(error);
+            fail(
+                new Error(
+                    "Could not start Java process: " + error.message
+                )
+            );
         });
 
         javaProcess.stdin.on("error", function (error) {
-            reject(error);
+            fail(
+                new Error(
+                    "Java input error: " + error.message
+                )
+            );
         });
 
         javaProcess.on("close", function (exitCode) {
 
+            if (settled) return;
+
             if (exitCode !== 0) {
-                reject(new Error(
-                    errorOutput || "Java engine failed"
-                ));
+                fail(
+                    new Error(
+                        errorOutput ||
+                        "Java engine failed with exit code: " + exitCode
+                    )
+                );
                 return;
             }
 
             try {
-                let result = JSON.parse(output.trim());
+                const result = JSON.parse(output.trim());
+
+                settled = true;
                 resolve(result);
+
             } catch (error) {
-                reject(new Error(
-                    "Invalid JSON from Java engine: " + output
-                ));
+                fail(
+                    new Error(
+                        "Invalid JSON from Java engine: " + output
+                    )
+                );
             }
         });
 
@@ -83,15 +159,15 @@ function runJava(input) {
     });
 }
 
-// Existing analysis function.
+// Analyze source code
 function analyzeRefactoring(code) {
     return runJava(code);
 }
 
-// Apply one approved refactoring.
+// Apply one approved refactoring
 function applyApprovedRefactoring(sourceCode, proposal) {
 
-    let request = {
+    const request = {
         operation: "apply",
 
         sourceCode: sourceCode,
