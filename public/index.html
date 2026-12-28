@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLens | Login</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+    <main class="auth-layout">
+
+        <section class="auth-visual">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>CodeLens</span>
+            </div>
+
+            <div class="visual-content">
+                <span class="eyebrow">JAVA QUALITY INTELLIGENCE</span>
+                <h1>Write cleaner code.<br>
+                    <span>Build better software.</span>
+                </h1>
+                <p>
+                    Analyze Java projects, identify code smells,
+                    and discover opportunities to improve your
+                    software quality.
+                </p>
+
+                <div class="visual-stats">
+                    <div>
+                        <strong>15+</strong>
+                        <span>Code smell types</span>
+                    </div>
+                    <div>
+                        <strong>01</strong>
+                        <span>Unified platform</span>
+                    </div>
+                    <div>
+                        <strong>100%</strong>
+                        <span>Code focused</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-footer">
+                Intelligent Java Code Analysis Platform
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-card">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">C</div>
+                    <span>CodeLens</span>
+                </div>
+
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Sign in to your workspace</h2>
+                <p class="auth-description">
+                    Enter your details to access your dashboard.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" id="togglePassword">
+                            Show
+                        </button>
+                    </div>
+
+                    <p id="authMessage" class="auth-message"></p>
+
+                    <button type="submit" class="primary-btn">
+                        Sign In <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span>NEW TO CODELENS?</span>
+                </div>
+
+                <a href="/register.html" class="secondary-btn">
+                    Create an account
+                </a>
+
+                <p class="security-note">
+                    Your workspace is designed to keep your
+                    projects and analysis history organized.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

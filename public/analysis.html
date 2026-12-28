@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeLens | Project Analysis</title>
+
+    <!-- Analysis Page Stylesheet -->
+    <link rel="stylesheet" href="/css/analysis.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="/dashboard.html" class="brand">
+            <div class="brand-icon">C</div>
+            <span>CodeLens</span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/analysis.html" class="nav-link active">
+                <span>⌘</span> Analyze Project
+            </a>
+
+            <a href="/results.html" class="nav-link">
+                <span>◈</span> Analysis Results
+            </a>
+
+            <a href="/reports.html" class="nav-link">
+                <span>▤</span> Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h3>Code quality matters</h3>
+                <p>Find maintainability issues and improve your Java projects.</p>
+            </div>
+
+            <a href="/index.html" class="logout-btn">
+                <span>↪</span> Sign Out
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">Workspace / Analyze Project</span>
+                <h1>Project Analysis</h1>
+            </div>
+
+            <div class="page-tag">
+                <span class="online-dot"></span>
+                Analysis Engine
+            </div>
+
+        </header>
+
+        <!-- Introduction -->
+        <section class="page-intro">
+
+            <span class="eyebrow">JAVA CODE QUALITY ANALYSIS</span>
+
+            <h2>Find issues before they become problems.</h2>
+
+            <p>
+                Upload your Java project as a ZIP file. CodeLens will
+                inspect your source files and identify code smells
+                that may affect maintainability.
+            </p>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Java Files</span>
+                    <div class="stat-icon cyan">▤</div>
+                </div>
+
+                <h3 id="fileCount">0</h3>
+                <p>Source files inspected</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Detected Smells</span>
+                    <div class="stat-icon orange">⚠</div>
+                </div>
+
+                <h3 id="smellCount">0</h3>
+                <p>Potential quality issues</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Analysis Status</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+
+                <h3 id="status" class="status-text">Pending</h3>
+                <p id="statusDescription">Waiting for a project</p>
+            </div>
+
+        </section>
+
+        <!-- Upload Section -->
+        <section class="analysis-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">UPLOAD SOURCE CODE</span>
+                    <h2>Upload your Java project</h2>
+                    <p>Select a ZIP archive containing your Java source files.</p>
+                </div>
+
+                <div class="upload-format">ZIP FILE</div>
+            </div>
+
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+
+                <div class="upload-icon">
+                    <span>↑</span>
+                </div>
+
+                <h3>Drag and drop your project here</h3>
+                <p>Or browse your computer to select a ZIP file</p>
+
+                <input
+                    type="file"
+                    id="zipFile"
+                    accept=".zip"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    id="browseBtn"
+                    class="browse-btn"
+                >
+                    Browse Files
+                </button>
+
+                <div class="file-info">
+                    <span class="file-symbol">▣</span>
+                    <span id="fileName">No file selected</span>
+                </div>
+
+            </div>
+
+            <!-- Upload Footer -->
+            <div class="upload-footer">
+
+                <div class="upload-limit">
+                    <span>ⓘ</span>
+                    Maximum file size: 10 MB
+                </div>
+
+                <button
+                    type="button"
+                    class="analyze-btn"
+                    id="analyzeBtn"
+                >
+                    <span>✦</span> Analyze Project
+                </button>
+
+            </div>
+
+            <p id="message" class="message"></p>
+
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-panel" id="results">
+
+            <div class="results-heading">
+                <div>
+                    <span class="eyebrow">ANALYSIS OUTPUT</span>
+                    <h2>Detected code smells</h2>
+                    <p>Review the findings from your uploaded Java files.</p>
+                </div>
+            </div>
+
+            <div id="resultContent" class="result-content">
+
+                <div class="empty-results">
+                    <div class="empty-icon">◈</div>
+                    <h3>No analysis results yet</h3>
+                    <p>
+                        Upload a Java project and run an analysis
+                        to see your findings here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            CodeLens © 2026 · Java Code Quality Platform
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Analysis JavaScript -->
+<script src="/js/analysis.js"></script>
+
+</body>
+</html>

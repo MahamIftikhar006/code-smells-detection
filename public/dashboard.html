@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLens | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="/dashboard.html" class="brand">
+            <div class="brand-icon">C</div>
+            <span>Code<span class="brand-highlight">Lens</span></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+                <span class="active-indicator"></span>
+            </a>
+
+            <a href="/analysis.html" class="nav-link">
+                <span class="nav-icon">⌘</span>
+                <span>Analyze Project</span>
+            </a>
+
+            <a href="/results.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Analysis Results</span>
+            </a>
+
+            <a href="/reports.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="nav-label">YOUR WORKSPACE</div>
+
+        <div class="workspace-info">
+            <div class="workspace-icon">✦</div>
+            <div>
+                <strong>Developer Space</strong>
+                <span>Java Quality Workspace</span>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">✧</div>
+                <h3>Write better code.</h3>
+                <p>Discover hidden code quality issues and improve your Java projects.</p>
+                <a href="/analysis.html">Start analyzing <span>→</span></a>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                <span>↪</span> Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <span class="breadcrumb">WORKSPACE / OVERVIEW</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="profile-area">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div class="profile-info">
+                    <strong id="userName">User</strong>
+                    <span>CodeLens Workspace</span>
+                </div>
+                <span class="profile-menu">⌄</span>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+                <span class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR DEVELOPMENT WORKSPACE
+                </span>
+
+                <h2>
+                    Welcome back,<br>
+                    <span id="welcomeName">Developer</span>
+                </h2>
+
+                <p>
+                    Understand your code better. Discover quality issues,
+                    explore insights, and build cleaner Java applications.
+                </p>
+
+                <a href="/analysis.html" class="primary-btn">
+                    <span>＋</span> Analyze New Project
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="decoration-orbit orbit-one"></div>
+                <div class="decoration-orbit orbit-two"></div>
+                <div class="decoration-core">
+                    <span> C </span>
+                </div>
+                <div class="decoration-tag tag-one">JAVA</div>
+                <div class="decoration-tag tag-two">QUALITY</div>
+                <div class="decoration-tag tag-three">INSIGHTS</div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="section-heading stats-heading">
+                <div>
+                    <span class="section-eyebrow">WORKSPACE OVERVIEW</span>
+                    <h2>Your Statistics</h2>
+                </div>
+                <span class="live-indicator">
+                    <span></span> Live data
+                </span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card purple-card">
+                    <div class="stat-top">
+                        <span>Java Projects</span>
+                        <div class="stat-icon purple">⌘</div>
+                    </div>
+                    <h3 id="projectCount">0</h3>
+                    <p><span class="metric-symbol">↗</span> Total analyzed projects</p>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card cyan-card">
+                    <div class="stat-top">
+                        <span>Java Files</span>
+                        <div class="stat-icon cyan">▤</div>
+                    </div>
+                    <h3 id="fileCount">0</h3>
+                    <p><span class="metric-symbol">↗</span> Total files processed</p>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card orange-card">
+                    <div class="stat-top">
+                        <span>Code Smells</span>
+                        <div class="stat-icon orange">⚠</div>
+                    </div>
+                    <h3 id="smellCount">0</h3>
+                    <p>Issues detected in your code</p>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card green-card">
+                    <div class="stat-top">
+                        <span>Workspace Status</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h3 class="status-text">Ready</h3>
+                    <p><span class="status-dot"></span> Ready for analysis</p>
+                    <div class="stat-decoration"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="section-block analytics-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">DATA & INSIGHTS</span>
+                    <h2>Code Quality Analytics</h2>
+                    <p>Explore patterns and understand the quality of your Java projects.</p>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card severity-panel">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3>Severity Distribution</h3>
+                            <p>Code smells classified by severity</p>
+                        </div>
+                        <span class="panel-icon">◉</span>
+                    </div>
+
+                    <div class="chart-container doughnut-container">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card project-panel">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3>Project Comparison</h3>
+                            <p>Code smells detected per project</p>
+                        </div>
+                        <span class="panel-icon">▥</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="projectChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card activity-card">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3>Analysis Activity</h3>
+                            <p>Your analysis history over time</p>
+                        </div>
+                        <span class="panel-icon">⌁</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">GET STARTED</span>
+                    <h2>Quick Actions</h2>
+                    <p>Everything you need to manage your code quality workflow.</p>
+                </div>
+            </div>
+
+            <div class="action-grid">
+
+                <a href="/analysis.html" class="action-card">
+                    <div class="action-icon purple">⌘</div>
+                    <div class="action-content">
+                        <h3>Analyze a Project</h3>
+                        <p>Upload your Java ZIP project and discover code smells.</p>
+                        <span>Start analysis <b>→</b></span>
+                    </div>
+                </a>
+
+                <a href="/results.html" class="action-card">
+                    <div class="action-icon cyan">◈</div>
+                    <div class="action-content">
+                        <h3>Explore Results</h3>
+                        <p>Inspect detected smells and understand your findings.</p>
+                        <span>View results <b>→</b></span>
+                    </div>
+                </a>
+
+                <a href="/reports.html" class="action-card">
+                    <div class="action-icon orange">▤</div>
+                    <div class="action-content">
+                        <h3>Analysis Reports</h3>
+                        <p>Review and download your project analysis reports.</p>
+                        <span>Explore reports <b>→</b></span>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ANALYSES -->
+        <section class="section-block recent-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR HISTORY</span>
+                    <h2>Recent Analyses</h2>
+                    <p>Keep track of your latest Java project activity.</p>
+                </div>
+
+                <a href="/results.html" class="view-all">
+                    View all analyses <span>→</span>
+                </a>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PROJECT</th>
+                            <th>JAVA FILES</th>
+                            <th>SMELLS</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentAnalyses">
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                No analysis history available yet.
+                                <br>
+                                Upload your first Java project to get started.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>CodeLens © 2026</span>
+            <span>Built for better Java code quality.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="/js/dashboard.js"></script>
+
+</body>
+</html>

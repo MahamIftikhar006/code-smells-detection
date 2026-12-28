@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLens | Create Account</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+    <main class="auth-layout">
+
+        <section class="auth-visual">
+
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>CodeLens</span>
+            </div>
+
+            <div class="visual-content">
+
+                <span class="eyebrow">YOUR CODE QUALITY JOURNEY</span>
+
+                <h1>Better code starts<br>
+                    <span>with better insights.</span>
+                </h1>
+
+                <p>
+                    Create your personal workspace to analyze Java
+                    projects, detect code smells, and track your
+                    software quality improvements.
+                </p>
+
+                <div class="visual-stats">
+                    <div>
+                        <strong>15+</strong>
+                        <span>Code smell types</span>
+                    </div>
+
+                    <div>
+                        <strong>01</strong>
+                        <span>Unified platform</span>
+                    </div>
+
+                    <div>
+                        <strong>∞</strong>
+                        <span>Room to improve</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="visual-footer">
+                Intelligent Java Code Analysis Platform
+            </div>
+
+        </section>
+
+        <section class="auth-panel">
+
+            <div class="auth-card">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">C</div>
+                    <span>CodeLens</span>
+                </div>
+
+                <span class="eyebrow">GET STARTED</span>
+
+                <h2>Create your account</h2>
+
+                <p class="auth-description">
+                    Set up your personal CodeLens workspace.
+                </p>
+
+                <form id="registerForm">
+
+                    <label for="fullName">Full name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="registerEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                    <label for="registerPassword">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Minimum 8 characters"
+                            required
+                            minlength="8"
+                        >
+
+                        <button
+                            type="button"
+                            id="toggleRegisterPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Enter password again"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggleConfirmPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <p id="registerMessage" class="auth-message"></p>
+
+                    <button type="submit" class="primary-btn">
+                        Create Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span>ALREADY HAVE AN ACCOUNT?</span>
+                </div>
+
+                <a href="/index.html" class="secondary-btn">
+                    Back to Sign In
+                </a>
+
+                <p class="security-note">
+                    Your projects and analysis history will be
+                    organized in your personal workspace.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/register.js"></script>
+
+</body>
+</html>

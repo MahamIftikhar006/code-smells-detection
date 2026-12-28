@@ -1,0 +1,263 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLens | Analysis Results</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/results.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a href="/dashboard.html" class="brand">
+            <div class="brand-icon">C</div>
+            <span>CodeLens</span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="/analysis.html" class="nav-link"><span>⌘</span> Analyze Project</a>
+            <a href="/results.html" class="nav-link active"><span>◈</span> Analysis Results</a>
+            <a href="/reports.html" class="nav-link"><span>▤</span> Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h3>Improve your code</h3>
+                <p>Review your detected code smells and improve Java quality.</p>
+                <a href="/analysis.html">Start analyzing →</a>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                <span>↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Analysis Results</span>
+                <h1>Analysis Results</h1>
+            </div>
+
+            <div class="profile-area">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div class="profile-info">
+                    <strong id="userName">User</strong>
+                    <span>CodeLens Workspace</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="results-intro">
+            <span class="eyebrow">CODE QUALITY INSIGHTS</span>
+            <h2>Your Analysis Findings</h2>
+            <p>Explore your Java project analysis history and detected code smells.</p>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="results-summary">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Analyses</span>
+                    <div class="stat-icon purple">⌘</div>
+                </div>
+                <h3 id="totalAnalyses">0</h3>
+                <p>Projects analyzed</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Java Files</span>
+                    <div class="stat-icon cyan">▤</div>
+                </div>
+                <h3 id="totalFiles">0</h3>
+                <p>Files analyzed</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Code Smells</span>
+                    <div class="stat-icon orange">⚠</div>
+                </div>
+                <h3 id="totalSmells">0</h3>
+                <p>Issues detected</p>
+            </div>
+
+        </section>
+
+        <!-- PROJECT HISTORY -->
+
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Project Analysis History</h2>
+                    <p>Select a project to view its detailed findings.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PROJECT</th>
+                            <th>JAVA FILES</th>
+                            <th>CODE SMELLS</th>
+                            <th>DATE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="analysisHistory">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading analysis history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- NEW INTERACTIVE ANALYTICS -->
+
+        <section class="section-block smell-analytics-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INTERACTIVE ANALYTICS</span>
+                    <h2>Code Smell Distribution</h2>
+                    <p>Explore all 15 code smell categories and their detection frequency.</p>
+                </div>
+            </div>
+
+            <div class="smell-chart-grid">
+
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3>Detection by Smell Type</h3>
+                            <p>Click a category to explore its instances.</p>
+                        </div>
+                    </div>
+
+                    <div class="smell-chart-container">
+                        <canvas id="smellTypesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3>Severity Distribution</h3>
+                            <p>Breakdown of detected issues.</p>
+                        </div>
+                    </div>
+
+                    <div class="results-severity-chart">
+                        <canvas id="resultsSeverityChart"></canvas>
+                    </div>
+
+                    <div id="severityLegend" class="severity-legend"></div>
+                </div>
+
+            </div>
+
+            <!-- CATEGORY SELECTION -->
+
+            <div class="analytics-card smell-category-card">
+
+                <div class="analytics-card-header">
+                    <div>
+                        <h3>Explore Code Smell Categories</h3>
+                        <p>Select a category to inspect its detected instances.</p>
+                    </div>
+                </div>
+
+                <div id="smellTypeList" class="smell-type-list">
+                    <div class="empty-state">
+                        Loading code smell categories...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SELECTED CATEGORY INSTANCES -->
+
+            <div class="analytics-card smell-instance-card">
+
+                <div class="analytics-card-header">
+                    <div>
+                        <h3 id="selectedSmellTitle">Detected Instances</h3>
+                        <p id="selectedSmellDescription">
+                            Select a code smell category above.
+                        </p>
+                    </div>
+
+                    <span id="selectedSmellCount" class="smell-count-badge">
+                        0 detections
+                    </span>
+                </div>
+
+                <div id="smellTypeInstances" class="smell-type-instances">
+                    <div class="empty-state">
+                        Choose a code smell category to see its instances.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXISTING PROJECT FINDINGS -->
+
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Detected Code Smells</h2>
+                    <p>Detailed findings from your selected project.</p>
+                </div>
+            </div>
+
+            <div id="smellDetails" class="smell-details">
+                <div class="empty-state">
+                    Select an analysis above to view its detected code smells.
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            CodeLens © 2026 · Java Code Quality Platform
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- CHART LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<!-- PAGE JAVASCRIPT -->
+<script src="/js/results.js"></script>
+
+</body>
+</html>
+```
